@@ -363,10 +363,6 @@
     <string name="player_theme_simple_subtitle">플레이어 전체 뒤에 흐린 커버를 표시합니다</string>
     <string name="player_theme_legacy_subtitle">v1.5 버전의 플레이어 뒤에서 떠다니던 색상 거품을 다시 표시합니다</string>
     <string name="animated_cover_art">움직이는 앨범 아트</string>
-    <string name="animated_cover_art">움직이는 커버 아트</string>
-    <string name="canvas_shape">캔버스 모양</string>
-    <string name="canvas_shape_square">정사각형 (1:1)</string>
-    <string name="canvas_shape_portrait">세로형 (3:4)</string>
     <string name="artist_signatures">아티스트 서명</string>
     <string name="artist_signatures_subtitle">Apple Music에 타이틀 로고가 없으면 자필 서명을 표시합니다</string>
     <string name="artist_signatures_url">서명 API URL</string>
@@ -409,9 +405,6 @@
     <string name="full_screen_detail_cover">앨범/재생목록 전체화면 커버</string>
     <string name="full_screen_detail_cover_subtitle">앨범과 재생목록 커버를 페이지 가장자리까지 확대하여 표시합니다</string>
     <string name="animated_cover_art_subtitle">반복 재생되는 영상이 제공되는 음원은 정적인 커버 대신 해당 영상을 재생합니다</string>
-    <string name="full_screen_detail_cover_subtitle">앨범과 재생목록 커버를 액자 대신 페이지 모서리까지 확대합니다</string>
-    <string name="animated_cover_art_subtitle">일부 출시 버전에 반복 동영상이 있다면 정적 커버 대신 우선으로 재생합니다</string>
-    <string name="canvas_shape_subtitle">익숙한 정사각형 커버 또는 일부 릴리스에 포함된 세로 3:4 영상</string>
     <string name="dont_repeat_songs_subtitle">이번 세션에서 제안했거나 이미 재생한 곡은 다시 자동 재생으로 제안하지 않습니다</string>
     <string name="download_quality_subtitle">연결에 상관없이 곡당 %1$s</string>
     <string name="filter_non_music_audio">음악이 아닌 소리 필터링</string>
@@ -1592,4 +1585,8 @@
     <string name="connect_addon_already">%1$s은(는) 이미 있습니다</string>
     <string name="connect_addon_failed">%1$s을(를) 추가할 수 없습니다</string>
     <string name="connect_footer">같은 Wi-Fi 또는 이더넷 네트워크, 이 휴대전화의 핫스팟, USB 테더링에서 작동합니다. 페어링한 PC는 다시 시작하거나 IP 주소가 바뀌어도 자동으로 다시 연결됩니다.</string>
+    <string name="canvas_shape">캔버스 모양</string>
+    <string name="canvas_shape_square">정사각형 (1:1)</string>
+    <string name="canvas_shape_portrait">세로형 (3:4)</string>
+    <string name="canvas_shape_subtitle">익숙한 정사각형 커버 또는 일부 릴리스에 포함된 세로 3:4 영상</string>
 </resources>
