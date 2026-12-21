@@ -57,6 +57,7 @@ import com.music.bitchord.data.model.CARD_ART_PX
 import com.music.bitchord.data.model.QueueEntryIdentity
 import com.music.bitchord.data.model.ROW_ART_PX
 import com.music.bitchord.data.model.artworkAt
+import kotlin.math.abs
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
@@ -97,6 +98,21 @@ import kotlin.random.Random
  */
 @Immutable
 class ArtworkMesh internal constructor(internal val image: ImageBitmap)
+
+/** How far a colour channel may move, out of 255, and still read as the same backdrop. */
+private const val SAME_MESH_TOLERANCE = 3
+
+/** Whether two meshes are the same to the eye: equal size, every channel within tolerance. */
+private fun ImageBitmap.looksLike(other: ImageBitmap): Boolean {
+    if (width != other.width || height != other.height) return false
+    val mine = IntArray(width * height).also { readPixels(it) }
+    val theirs = IntArray(width * height).also { other.readPixels(it) }
+    return mine.indices.all { i ->
+        (0..24 step 8).all { shift ->
+            abs((mine[i] ushr shift and 0xFF) - (theirs[i] ushr shift and 0xFF)) <= SAME_MESH_TOLERANCE
+        }
+    }
+}
 
 /**
  * One pre-blurred bitmap for the full-cover player backdrop.
@@ -386,8 +402,13 @@ internal fun rememberArtworkMesh(
             // the first read after a surface recreation, before ExoPlayer has
             // decoded real content.  A frame whose mean luminance is below this
             // threshold is discarded; the last valid mesh is kept instead.
+            val current = mesh
             val found = withContext(Dispatchers.Default) {
-                if (isLikelyBlackFrame(frame)) null else meshOf(frame, imageUrl?.hashCode() ?: 0)
+                if (isLikelyBlackFrame(frame)) return@withContext null
+                val read = meshOf(frame, imageUrl?.hashCode() ?: 0) ?: return@withContext null
+                // A loop keeps sending much the same colours. Holding on to the mesh
+                // already up spares a full-screen fade nobody could see.
+                if (current != null && read.image.looksLike(current.image)) current else read
             } ?: return@collect
             mesh = found
             if (clipKey != null) lastClipMesh = ClipMesh(clipKey, found)
