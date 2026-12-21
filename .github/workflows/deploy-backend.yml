@@ -24,6 +24,8 @@ jobs:
 
   deploy:
     needs: test
+    # Forks have no Oracle VM secrets.
+    if: ${{ !github.event.repository.fork }}
     runs-on: ubuntu-latest
     steps:
       - name: Deploy to the Oracle VM
