@@ -1115,13 +1115,13 @@ fun NowPlayingScreen(
     // A square canvas is the classic sleeve, so the clip runs in the square
     // card rather than being blown out to the full-bleed banner. The still art
     // keeps the full-bleed setting of its own; only a track that actually has
-    // a square clip standing in needs the card layout. Spotify's own Canvas is
-    // a phone-background presentation either way — see `heroMode`.
+    // a square clip standing in needs the card layout. That includes Spotify's
+    // 9:16 Canvas, which the card crops to its square.
     val fullBleedArt = fullBleedSetting && (!squareCanvas || canvas == null)
     val staticCanvasMix = pair?.started == true && !pair.liveOutgoing
     // A non-Spotify outgoing clip stops on its frame as the reveal begins.
     val freezeOutgoingCanvas = pair?.liveOutgoing == true && pair.freezeOutgoing
-    val incomingFullWindow = !sideways && fullCanvasWindow && pair?.incomingClip?.source == CanvasSource.SPOTIFY
+    val incomingFullWindow = !sideways && fullCanvasWindow && !squareCanvas && pair?.incomingClip?.source == CanvasSource.SPOTIFY
     LaunchedEffect(sideways) { if (!sideways) fullscreenRequested = false }
     // A tablet is the other way round: landscape is where it is usually held,
     // so the video stays in the player there as it does upright, and full
@@ -1620,9 +1620,9 @@ fun NowPlayingScreen(
     // clip running the full screen. CanvasArtworkPlayer masks itself on every
     // API level now, and both layers answer to this.
     val spotifyCanvasOnPhone = canvas?.source == CanvasSource.SPOTIFY &&
-        playerFillsWindow(windowWidth)
-    // Spotify Canvas is the player background on a phone, independent of the
-    // still-art full-bleed preference. Other providers and static artwork keep
+        !squareCanvas && playerFillsWindow(windowWidth)
+    // With the portrait shape, Spotify Canvas is the player background on a
+    // phone, independent of the still-art full-bleed preference. Other providers and static artwork keep
     // answering to that preference exactly as before.
     // A music video sits in the card's place at its own 16:9, never full bleed.
     val heroMode = !videoMode && (
@@ -2919,7 +2919,7 @@ fun NowPlayingScreen(
                     CanvasPresentationHost(heroClipMounted, standbyClip) { clip, standby ->
                         val stillStart = remember(clip.url) { if (standby) null else stillAtMount() }
                         var slotAspect by remember { mutableFloatStateOf(0f) }
-                        val fullscreen = fullCanvasWindow && clip.source == CanvasSource.SPOTIFY
+                        val fullscreen = fullCanvasWindow && !squareCanvas && clip.source == CanvasSource.SPOTIFY
                         val portrait = !fullscreen && slotAspect > 0f && slotAspect < 1f
                         val bottom = if (portrait) canvasBottom(slotAspect) else 0.dp
 
