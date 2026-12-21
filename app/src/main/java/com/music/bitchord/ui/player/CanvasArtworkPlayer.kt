@@ -1116,13 +1116,15 @@ internal fun newCanvasDecoder(context: Context): ExoPlayer {
             DefaultMediaSourceFactory(CanvasCache.dataSourceFactory(OkHttpDataSource.Factory(Http.client))),
         )
         .build()
+    // The short side, so turning the phone does not change which rendition is picked.
+    val screenWidth = context.resources.displayMetrics.run { minOf(widthPixels, heightPixels) }
     try {
         player.volume = 0f
         player.repeatMode = Player.REPEAT_MODE_ONE
         player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
             .setTrackTypeDisabled(C.TRACK_TYPE_AUDIO, true)
-            // No sharper than a phone shows it: a larger rendition only costs decoding.
-            .setMaxVideoSize(1080, 1440)
+            // No wider than the screen is: a larger rendition only costs decoding.
+            .setMaxVideoSize(screenWidth, screenWidth * 4 / 3)
             .apply { CanvasPlaybackLimits.maxFrameRate?.let(::setMaxVideoFrameRate) }
             .build()
         return player
