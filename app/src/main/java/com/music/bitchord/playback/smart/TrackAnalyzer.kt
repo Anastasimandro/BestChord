@@ -53,6 +53,9 @@ import kotlin.math.ceil
 import kotlin.math.max
 import java.util.Locale
 
+/** Nice value for Balanced analysis: less favoured than the default 0. */
+private const val BALANCED_ANALYSIS_PRIORITY = 4
+
 /**
  * Produces [TrackAnalysis] for tracks that are about to be mixed, and hands it
  * to [MixPlanner].
@@ -413,10 +416,11 @@ class TrackAnalyzer(private val context: Context, private val cache: AudioCache)
                 // Efficient mode yields to decoding and playback rather than
                 // competing for a core. Thread count remains the speed knob.
                 Process.setThreadPriority(
-                    if (AppSettings.automixPerformanceMode.value == AutomixPerformanceMode.EFFICIENT) {
-                        Process.THREAD_PRIORITY_BACKGROUND
-                    } else {
-                        Process.THREAD_PRIORITY_DEFAULT
+                    when (AppSettings.automixPerformanceMode.value) {
+                        AutomixPerformanceMode.EFFICIENT -> Process.THREAD_PRIORITY_BACKGROUND
+                        // Still in the foreground CPU group, but behind playback and drawing.
+                        AutomixPerformanceMode.BALANCED -> BALANCED_ANALYSIS_PRIORITY
+                        AutomixPerformanceMode.PERFORMANCE -> Process.THREAD_PRIORITY_DEFAULT
                     },
                 )
                 // [restoreOnce] queues onto this same single-threaded executor,

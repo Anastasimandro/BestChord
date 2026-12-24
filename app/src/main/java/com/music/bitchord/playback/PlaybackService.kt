@@ -1474,7 +1474,7 @@ class PlaybackService : MediaLibraryService() {
             autoplayLoadJob = null
             autoplaySeed = null
             loadAutoplayForCurrentTrack()
-            loadLyricsForCurrentTrack()
+            // Lyrics are already being looked up by [onTrackBecameCurrent] above.
             if (exoPlayer.isPlaying) startLyricsTicker()
             refreshCustomLayouts()
         }

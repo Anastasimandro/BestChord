@@ -36,6 +36,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
+private const val CANVAS_START_DELAY_MS = 1_200L
+
 /**
  * The looping clip some releases publish alongside their cover, for [song], or
  * null — a miss is the normal answer.
@@ -85,6 +87,8 @@ fun rememberCanvasArtwork(song: Song): CanvasArtwork? {
         // with no album, or a lookup that failed — the search still goes out,
         // just a beat later, which is imperceptible for decoration.
         if (canvas == null && song.albumName == null) delay(ALBUM_SETTLE_MS)
+        // Let the audio get going before a new clip is searched for, downloaded and decoded.
+        if (canvas == null) delay(CANVAS_START_DELAY_MS)
         // Keep what an earlier pass found if this one comes back empty, rather
         // than pulling a playing clip out from under itself.
         canvas = PlayerPlatform.host.canvasFor(song) ?: canvas

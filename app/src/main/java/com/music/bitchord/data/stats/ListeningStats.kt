@@ -254,7 +254,11 @@ object ListeningStats {
      * than re-serialising a month every time a track ticks over.
      */
     fun flush() {
-        pending()?.let { (key, snapshot) -> writer.launch { write(key, snapshot) } }
+        // The snapshot copies the whole month, and this is reached on the main thread at
+        // every track change. Taken under [writeLock] so snapshots are written in order.
+        writer.launch {
+            writeLock.withLock { pending()?.let { (key, snapshot) -> writeLocked(key, snapshot) } }
+        }
     }
 
     /** As [flush], for a caller that is about to read back what it wrote. */
@@ -285,7 +289,11 @@ object ListeningStats {
      * Written aside and renamed, so a kill mid-write leaves the previous
      * month rather than a truncated one.
      */
-    private suspend fun write(key: String, snapshot: StoredBucket) = writeLock.withLock {
+    private suspend fun write(key: String, snapshot: StoredBucket) =
+        writeLock.withLock { writeLocked(key, snapshot) }
+
+    /** [write] for a caller already holding [writeLock]. */
+    private fun writeLocked(key: String, snapshot: StoredBucket) {
         runCatching {
             directory.mkdirs()
             val file = File(directory, "$key.json")

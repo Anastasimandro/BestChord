@@ -1639,4 +1639,8 @@
     <string name="connect_footer">Fungerar i samma Wi-Fi- eller Ethernet-nätverk, via telefonens surfzon och via USB-internetdelning. En parkopplad dator återansluter själv, även efter omstart eller byte av IP-adress.</string>
     <string name="connect_download_pc">Ladda ner BitChord för dator</string>
     <string name="connect_download_pc_subtitle">Datorappen, gratis på GitHub</string>
+    <string name="canvas_shape">Canvasformat</string>
+    <string name="canvas_shape_square">Kvadrat (1:1)</string>
+    <string name="canvas_shape_portrait">Stående (3:4)</string>
+    <string name="canvas_shape_subtitle">Det klassiska kvadratiska omslaget, eller den höga videon som vissa släpp har</string>
 </resources>
